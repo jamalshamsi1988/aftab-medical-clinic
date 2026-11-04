@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04202f"/>
+      <stop offset="1" stop-color="#0f5f7d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f8c94c" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f8c94c" stop-opacity="0"/>
+    </radialGradient>
+    
+  <pattern id="hg" width="48" height="48" patternUnits="userSpaceOnUse">
+    <path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+  </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#hg)"/>
+  
+    <g><line x1="1064.0" y1="170.0" x2="1104.0" y2="170.0" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="1048.7" y1="227.0" x2="1083.4" y2="247.0" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="1007.0" y1="268.7" x2="1027.0" y2="303.4" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="950.0" y1="284.0" x2="950.0" y2="324.0" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="893.0" y1="268.7" x2="873.0" y2="303.4" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="851.3" y1="227.0" x2="816.6" y2="247.0" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="836.0" y1="170.0" x2="796.0" y2="170.0" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="851.3" y1="113.0" x2="816.6" y2="93.0" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="893.0" y1="71.3" x2="873.0" y2="36.6" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="950.0" y1="56.0" x2="950.0" y2="16.0" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="1007.0" y1="71.3" x2="1027.0" y2="36.6" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="1048.7" y1="113.0" x2="1083.4" y2="93.0" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="950" cy="170" r="152" fill="url(#glow)"/>
+    <circle cx="950" cy="170" r="92" fill="#f8c94c" fill-opacity="0.92"/>
+    <circle cx="950" cy="170" r="66" fill="#fde68a" fill-opacity="0.5"/>
+  </g>
+    <circle cx="600" cy="470" r="360" fill="#7ceadb" fill-opacity="0.05"/>
+    <circle cx="600" cy="470" r="360" fill="none" stroke="#7ceadb" stroke-opacity="0.14" stroke-width="2"/>
+    <circle cx="600" cy="470" r="290" fill="none" stroke="#7ceadb" stroke-opacity="0.10" stroke-width="2"/>
+    <g transform="translate(600 430) scale(1)">
+    <ellipse cx="0" cy="200" rx="300" ry="42" fill="#021a28" fill-opacity="0.45"/>
+    <rect x="-330" y="70" width="660" height="120" rx="60" fill="#0a3a52"/>
+    <rect x="-330" y="70" width="660" height="18" rx="9" fill="#2fccb8" fill-opacity="0.35"/>
+    <ellipse cx="-40" cy="0" rx="230" ry="230" fill="#0b4a6b" stroke="#2fccb8" stroke-opacity="0.5" stroke-width="10"/>
+    <ellipse cx="-40" cy="0" rx="165" ry="165" fill="#062b40" stroke="#7ceadb" stroke-opacity="0.55" stroke-width="6"/>
+    <ellipse cx="-40" cy="0" rx="112" ry="112" fill="#031c2b"/>
+    <ellipse cx="-40" cy="0" rx="74" ry="74" fill="#0e6e67" fill-opacity="0.55"/>
+    <path d="M-40 -230a230 230 0 0 1 0 460" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="26"/>
+    <rect x="-250" y="120" width="440" height="26" rx="13" fill="#e6f7fa" fill-opacity="0.6"/>
+    <circle cx="220" cy="-160" r="16" fill="#f8c94c"/>
+  </g>
+    <rect x="120" y="760" width="960" height="6" rx="3" fill="#7ceadb" fill-opacity="0.25"/>
+    <g fill="#ffffff" fill-opacity="0.14">
+      <rect x="150" y="640" width="80" height="120" rx="8"/>
+      <rect x="250" y="690" width="60" height="70" rx="8"/>
+      <rect x="900" y="660" width="90" height="100" rx="8"/>
+    </g>
+</svg>

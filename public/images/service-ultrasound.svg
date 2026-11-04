@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#083a57"/>
+      <stop offset="1" stop-color="#14707f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f8c94c" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f8c94c" stop-opacity="0"/>
+    </radialGradient>
+    
+  <pattern id="sg" width="48" height="48" patternUnits="userSpaceOnUse">
+    <path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+  </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#sg)"/>
+  <g><line x1="738.0" y1="120.0" x2="778.0" y2="120.0" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="727.5" y1="159.0" x2="762.2" y2="179.0" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="699.0" y1="187.5" x2="719.0" y2="222.2" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="660.0" y1="198.0" x2="660.0" y2="238.0" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="621.0" y1="187.5" x2="601.0" y2="222.2" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="592.5" y1="159.0" x2="557.8" y2="179.0" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="582.0" y1="120.0" x2="542.0" y2="120.0" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="592.5" y1="81.0" x2="557.8" y2="61.0" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="621.0" y1="52.5" x2="601.0" y2="17.8" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="660.0" y1="42.0" x2="660.0" y2="2.0" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="699.0" y1="52.5" x2="719.0" y2="17.8" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<line x1="727.5" y1="81.0" x2="762.2" y2="61.0" stroke="#f8c94c" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="660" cy="120" r="116" fill="url(#glow)"/>
+    <circle cx="660" cy="120" r="56" fill="#f8c94c" fill-opacity="0.92"/>
+    <circle cx="660" cy="120" r="30" fill="#fde68a" fill-opacity="0.5"/>
+  </g>
+      <circle cx="400" cy="300" r="210" fill="#ffffff" fill-opacity="0.06"/>
+      <circle cx="400" cy="300" r="210" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+      <g transform="translate(400 300)" fill="none" stroke="#7ceadb" stroke-width="10" stroke-linecap="round">
+        <path d="M-190 -60q48-70 96 0t96 0 96 0 96 0" stroke-opacity="0.85"/>
+        <path d="M-190 20q48-70 96 0t96 0 96 0 96 0" stroke-opacity="0.55"/>
+        <path d="M-190 100q48-70 96 0t96 0 96 0 96 0" stroke-opacity="0.3"/>
+        <circle cx="0" cy="20" r="16" fill="#f8c94c" stroke="none"/>
+      </g>
+</svg>

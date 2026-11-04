@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" role="img">
+    <g transform="translate(0 0)">
+      <rect width="1000" height="700" fill="#e8f3f8"/>
+      <rect y="520" width="1000" height="180" fill="#d7e7f0"/>
+      <g transform="translate(500 330)"><g transform="translate(0 0) scale(0.9)">
+    <ellipse cx="0" cy="200" rx="300" ry="42" fill="#021a28" fill-opacity="0.45"/>
+    <rect x="-330" y="70" width="660" height="120" rx="60" fill="#0a3a52"/>
+    <rect x="-330" y="70" width="660" height="18" rx="9" fill="#2fccb8" fill-opacity="0.35"/>
+    <ellipse cx="-40" cy="0" rx="230" ry="230" fill="#0b4a6b" stroke="#2fccb8" stroke-opacity="0.5" stroke-width="10"/>
+    <ellipse cx="-40" cy="0" rx="165" ry="165" fill="#062b40" stroke="#7ceadb" stroke-opacity="0.55" stroke-width="6"/>
+    <ellipse cx="-40" cy="0" rx="112" ry="112" fill="#031c2b"/>
+    <ellipse cx="-40" cy="0" rx="74" ry="74" fill="#0e6e67" fill-opacity="0.55"/>
+    <path d="M-40 -230a230 230 0 0 1 0 460" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="26"/>
+    <rect x="-250" y="120" width="440" height="26" rx="13" fill="#e6f7fa" fill-opacity="0.6"/>
+    <circle cx="220" cy="-160" r="16" fill="#f8c94c"/>
+  </g></g>
+      <rect x="60" y="120" width="140" height="200" rx="12" fill="#ffffff" fill-opacity="0.7"/>
+      <rect x="820" y="150" width="120" height="150" rx="12" fill="#ffffff" fill-opacity="0.6"/>
+    </g>
+  </svg>
