@@ -68,19 +68,19 @@ on conflict (slug) do nothing;
 
 -- -------------------------------- پزشکان ---------------------------------
 insert into public.doctors (slug, title_prefix, full_name, specialty, bio, photo_url, is_sample, is_published, sort_order) values
-  ('sample-radiology', 'دکتر', 'دکتر نمونه الف', 'رادیولوژی',
+  ('sample-radiology', 'دکتر', 'نمونه الف', 'رادیولوژی',
    'این پروفایل صرفاً برای آزمایش امکانات سایت ایجاد شده است و متعلق به پزشک واقعی نیست.',
    '/images/doctor-1.svg', true, false, 1),
-  ('sample-orthopedics', 'دکتر', 'دکتر نمونه ب', 'ارتوپدی',
+  ('sample-orthopedics', 'دکتر', 'نمونه ب', 'ارتوپدی',
    'این پروفایل صرفاً برای آزمایش امکانات سایت ایجاد شده است و متعلق به پزشک واقعی نیست.',
    '/images/doctor-2.svg', true, false, 2),
-  ('sample-neurology', 'دکتر', 'دکتر نمونه ج', 'مغز و اعصاب',
+  ('sample-neurology', 'دکتر', 'نمونه ج', 'مغز و اعصاب',
    'این پروفایل صرفاً برای آزمایش امکانات سایت ایجاد شده است و متعلق به پزشک واقعی نیست.',
    '/images/doctor-3.svg', true, false, 3),
-  ('sample-internal', 'دکتر', 'دکتر نمونه د', 'داخلی',
+  ('sample-internal', 'دکتر', 'نمونه د', 'داخلی',
    'این پروفایل صرفاً برای آزمایش امکانات سایت ایجاد شده است و متعلق به پزشک واقعی نیست.',
    '/images/doctor-4.svg', true, false, 4),
-  ('sample-cardiology', 'دکتر', 'دکتر نمونه ه', 'قلب و عروق',
+  ('sample-cardiology', 'دکتر', 'نمونه ه', 'قلب و عروق',
    'این پروفایل صرفاً برای آزمایش امکانات سایت ایجاد شده است و متعلق به پزشک واقعی نیست.',
    '/images/doctor-5.svg', true, false, 5)
 on conflict (slug) do nothing;

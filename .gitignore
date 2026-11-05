@@ -16,3 +16,6 @@ next-env.d.ts
 /freebuff-sites-build/
 /.open-next/
 /.wrangler/
+
+# اعتبارنامه‌های محلی (هرگز کامیت نشود)
+.secrets/
