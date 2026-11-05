@@ -13,3 +13,6 @@ next-env.d.ts
 .idea/
 .vscode/
 *.tsbuildinfo
+/freebuff-sites-build/
+/.open-next/
+/.wrangler/
