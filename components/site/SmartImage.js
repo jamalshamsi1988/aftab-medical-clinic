@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 export default function SmartImage({
   src,
-  alt = '',
-  className = '',
-  fallback = '/images/placeholder.svg',
-  loading = 'lazy',
+  alt = "",
+  className = "",
+  fallback = "/images/placeholder.svg",
+  loading = "lazy",
   sizes,
 }) {
   const [current, setCurrent] = useState(src || fallback);
