@@ -378,26 +378,36 @@ export default function BookingWizard({
 
               {slotsState === 'ready' && slots.length > 0 && (
                 <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4">
-                  {slots.map((item) => (
-                    <button
-                      key={item.startsAt}
-                      type="button"
-                      onClick={() => setSlot(item)}
-                      disabled={item.remaining <= 0}
-                      className={`rounded-xl border px-2 py-3 text-xs font-semibold transition ${
-                        slot?.startsAt === item.startsAt
-                          ? 'border-brand-600 bg-brand-800 text-white shadow-soft'
-                          : item.remaining <= 0
-                            ? 'cursor-not-allowed border-slate-100 bg-slate-50 text-slate-300'
-                            : 'border-slate-200 text-slate-700 hover:border-brand-300 hover:bg-brand-50'
-                      }`}
-                    >
-                      {formatClock(item.time)}
-                      {item.remaining <= 1 && slot?.startsAt !== item.startsAt && (
-                        <span className="mt-1 block text-[9px] font-normal opacity-70">آخرین ظرفیت</span>
-                      )}
-                    </button>
-                  ))}
+                  {slots.map((item) => {
+                    // ظرفیت صفر یعنی نوبت(های) فعال (در انتظار تأیید/تأییدشده) این ساعت را پر کرده‌اند
+                    const isFull = item.remaining <= 0;
+                    const isSelected = slot?.startsAt === item.startsAt;
+                    return (
+                      <button
+                        key={item.startsAt}
+                        type="button"
+                        onClick={() => setSlot(item)}
+                        disabled={isFull}
+                        aria-disabled={isFull}
+                        title={isFull ? 'این ساعت رزرو شده و غیرفعال است' : undefined}
+                        className={`rounded-xl border px-2 py-3 text-xs font-semibold transition ${
+                          isSelected
+                            ? 'border-brand-600 bg-brand-800 text-white shadow-soft'
+                            : isFull
+                              ? 'cursor-not-allowed border-slate-100 bg-slate-50 text-slate-300 line-through decoration-slate-300'
+                              : 'border-slate-200 text-slate-700 hover:border-brand-300 hover:bg-brand-50'
+                        }`}
+                      >
+                        {formatClock(item.time)}
+                        {isFull && !isSelected && (
+                          <span className="mt-1 block text-[9px] font-normal no-underline">پر شده</span>
+                        )}
+                        {!isFull && item.remaining === 1 && !isSelected && (
+                          <span className="mt-1 block text-[9px] font-normal opacity-70">آخرین ظرفیت</span>
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
               )}
             </div>

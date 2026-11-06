@@ -504,17 +504,31 @@ export default function AppointmentsManager({
                           )}
                           {slotsState === 'ready' && slots.length > 0 && (
                             <div className="grid grid-cols-3 gap-2">
-                              {slots.map((slot) => (
-                                <button
-                                  key={slot.startsAt}
-                                  type="button"
-                                  disabled={pending || (slot.remaining <= 0 && slot.startsAt !== selected.slot_start)}
-                                  onClick={() => applyReschedule(slot.time)}
-                                  className="rounded-lg border border-slate-200 px-2 py-2 text-[11px] font-semibold text-slate-700 transition hover:border-brand-300 hover:bg-brand-50 disabled:opacity-40"
-                                >
-                                  {formatClock(slot.time)}
-                                </button>
-                              ))}
+                              {slots.map((slot) => {
+                                // ساعت پرشده (نوبت‌های فعالِ دیگران) غیرفعال است؛ ساعت فعلی خود نوبت همچنان قابل انتخاب می‌ماند
+                                const isOwnSlot = slot.startsAt === selected.slot_start;
+                                const isFull = slot.remaining <= 0 && !isOwnSlot;
+                                return (
+                                  <button
+                                    key={slot.startsAt}
+                                    type="button"
+                                    disabled={pending || isFull}
+                                    aria-disabled={pending || isFull}
+                                    title={isFull ? 'این ساعت رزرو شده و غیرفعال است' : isOwnSlot ? 'زمان فعلی این نوبت' : undefined}
+                                    onClick={() => applyReschedule(slot.time)}
+                                    className={`rounded-lg border px-2 py-2 text-[11px] font-semibold transition ${
+                                      isOwnSlot
+                                        ? 'border-brand-300 bg-brand-50 text-brand-800'
+                                        : isFull
+                                          ? 'cursor-not-allowed border-slate-100 bg-slate-50 text-slate-300 line-through decoration-slate-300'
+                                          : 'border-slate-200 text-slate-700 hover:border-brand-300 hover:bg-brand-50'
+                                    } disabled:opacity-40`}
+                                  >
+                                    {formatClock(slot.time)}
+                                    {isFull && <span className="mt-0.5 block text-[9px] font-normal no-underline">پر شده</span>}
+                                  </button>
+                                );
+                              })}
                             </div>
                           )}
                           <p className="mt-2 text-[10px] leading-5 text-slate-400">
