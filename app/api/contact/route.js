@@ -80,17 +80,6 @@ export async function POST(request) {
       );
     }
 
-    if (!inserted || !inserted.id) {
-      console.error(
-        "[contact] insert returned no row:",
-        JSON.stringify(inserted),
-      );
-      return jsonError(
-        "ثبت پیام انجام نشد. لطفاً با شماره کلینیک تماس بگیرید.",
-        500,
-      );
-    }
-
     return jsonOk({
       message: "پیام شما ثبت شد. در اولین فرصت با شما تماس می‌گیریم.",
     });
