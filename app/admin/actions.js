@@ -2,13 +2,14 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { z } from 'zod';
 
 import { getStaffDb } from '@/lib/db';
 import { requireStaff } from '@/lib/auth';
 import { logAudit } from '@/lib/audit';
-import { DEMO_CREDENTIALS, isDemoMode, isSupabaseConfigured } from '@/lib/env';
+import { DEMO_CREDENTIALS, SITE_URL, isDemoMode, isSupabaseConfigured } from '@/lib/env';
+import { clientKey, rateLimit } from '@/lib/rate-limit';
 import { DEMO_COOKIE, signDemoSession } from '@/lib/demo-session';
 import { createSessionClient } from '@/lib/supabase/server';
 import { createServiceClient } from '@/lib/supabase/admin';
@@ -184,6 +185,131 @@ export async function loginAction(formData) {
   });
 
   redirect('/admin');
+}
+
+/* ========================================================================== */
+/*                            بازیابی گذرواژه                                 */
+/* ========================================================================== */
+
+const RESET_EMAIL_MESSAGE =
+  'اگر این ایمیل به حساب کارکنان تعلق داشته باشد، لینک تعیین گذرواژه جدید به آن ارسال شد. صندوق ورودی و پوشه هرزنامه را بررسی کنید.';
+
+/**
+ * ارسال لینک بازیابی گذرواژه به ایمیل کارمند.
+ * پاسخ همیشه یکسان است تا وجود یا نبود حساب لو نرود و از حملات شمارش کاربران جلوگیری شود.
+ */
+export async function requestPasswordResetAction(previous, formData) {
+  const email = String(formData?.get('email') || '').trim().toLowerCase();
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { ok: false, message: 'ایمیل معتبر وارد کنید.', email };
+  }
+
+  if (isDemoMode) {
+    return {
+      ok: false,
+      message: 'بازیابی گذرواژه فقط پس از اتصال Supabase فعال می‌شود.',
+      email,
+    };
+  }
+
+  // محدودیت نرخ: حداکثر ۳ درخواست در هر ۱۰ دقیقه برای هر نشانی و هر IP.
+  const requestHeaders = await headers();
+  const byAddress = rateLimit(`reset:${email}`, { limit: 3, windowMs: 10 * 60 * 1000 });
+  const byClient = rateLimit(clientKey({ headers: requestHeaders }, 'reset'), { limit: 10, windowMs: 10 * 60 * 1000 });
+
+  if (!byAddress.allowed || !byClient.allowed) {
+    return {
+      ok: false,
+      message: 'تعداد درخواست‌های بازیابی زیاد است. چند دقیقه بعد دوباره تلاش کنید.',
+      email,
+    };
+  }
+
+  try {
+    const supabase = await createSessionClient();
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${SITE_URL}/auth/callback?next=/admin/reset-password`,
+    });
+
+    if (error) {
+      console.error('[auth reset]', error.message);
+      if (error.status === 429) {
+        return {
+          ok: false,
+          message: 'سرویس ایمیل موقتاً محدود شده است. چند دقیقه بعد دوباره تلاش کنید.',
+          email,
+        };
+      }
+    }
+  } catch (error) {
+    console.error('[auth reset]', error.message);
+  }
+
+  return { ok: true, message: RESET_EMAIL_MESSAGE, email };
+}
+
+const newPasswordSchema = z
+  .object({
+    password: z
+      .string()
+      .min(8, 'گذرواژه باید حداقل ۸ نویسه باشد.')
+      .max(72, 'گذرواژه حداکثر ۷۲ نویسه است.')
+      .refine((value) => /[A-Za-z\u0600-\u06FF]/.test(value) && /\d/.test(value), {
+        message: 'گذرواژه باید هم حرف و هم رقم داشته باشد.',
+      }),
+    confirm: z.string(),
+  })
+  .refine((data) => data.password === data.confirm, {
+    message: 'تکرار گذرواژه مطابق نیست.',
+    path: ['confirm'],
+  });
+
+/** تعیین گذرواژه جدید پس از بازکردن لینک ایمیل (نشست بازیابی). */
+export async function updatePasswordAction(previous, formData) {
+  if (isDemoMode) {
+    return { ok: false, message: 'این بخش در حالت پیش‌نمایش غیرفعال است.' };
+  }
+
+  const parsed = newPasswordSchema.safeParse({
+    password: String(formData?.get('password') || ''),
+    confirm: String(formData?.get('confirm') || ''),
+  });
+
+  if (!parsed.success) {
+    return { ok: false, message: parsed.error.issues[0]?.message || 'گذرواژه معتبر نیست.', errors: fieldErrors(parsed.error) };
+  }
+
+  const supabase = await createSessionClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return { ok: false, message: 'لینک بازیابی منقضی شده است. یک لینک تازه درخواست کنید.' };
+  }
+
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  if (error) {
+    console.error('[auth update password]', error.message);
+    return { ok: false, message: 'ثبت گذرواژه جدید انجام نشد. لینک را دوباره باز کنید یا گذرواژه دیگری انتخاب کنید.' };
+  }
+
+  await logAudit({
+    actorId: user.id,
+    actorName: user.email,
+    action: 'تغییر گذرواژه از طریق بازیابی',
+    entity: 'auth',
+  });
+
+  // اگر حساب نقش کارکنان ندارد، پس از تغییر گذرواژه نشست بسته می‌شود.
+  const { data: roleRow } = await supabase.from('user_roles').select('role, is_active').eq('user_id', user.id).maybeSingle();
+  if (!roleRow || roleRow.is_active === false) {
+    await supabase.auth.signOut();
+    return { ok: false, message: 'این حساب دسترسی به پنل مدیریت ندارد. با مدیر سامانه تماس بگیرید.' };
+  }
+
+  redirect('/admin?password=updated');
 }
 
 export async function logoutAction() {

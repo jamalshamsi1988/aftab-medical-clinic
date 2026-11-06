@@ -1,6 +1,7 @@
 'use client';
 
 import { useActionState } from 'react';
+import Link from 'next/link';
 import { AlertCircle, Loader2, LogIn } from 'lucide-react';
 import { loginAction } from '@/app/admin/actions';
 
@@ -50,6 +51,12 @@ export default function LoginForm({ demoMode = false, demoEmail = '', demoPasswo
           {state.message}
         </p>
       )}
+
+      <div className="flex justify-end">
+        <Link href="/admin/forgot-password" className="text-[11px] font-bold text-brand-700 hover:underline">
+          گذرواژه را فراموش کرده‌اید؟
+        </Link>
+      </div>
 
       <button type="submit" disabled={pending} className="btn-primary w-full">
         {pending ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <LogIn size={16} aria-hidden />}
