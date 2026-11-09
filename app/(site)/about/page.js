@@ -20,6 +20,7 @@ import {
 import { workingHoursSummary } from "@/lib/schedule";
 import { SampleBadge } from "@/components/ui/Badges";
 import { toFaDigits } from "@/lib/digits";
+import { STOCK_IMAGE_NOTE, stockPhotoFor } from "@/lib/stock-images";
 
 export const dynamic = "force-dynamic";
 
@@ -218,9 +219,16 @@ export default async function AboutPage() {
                     alt={image.title}
                     className="h-28 w-full object-cover sm:h-36"
                   />
-                  <figcaption className="flex items-center justify-between gap-1 px-3 py-2 text-[10px] text-slate-500">
-                    <span className="line-clamp-1">{image.title}</span>
-                    {image.is_sample && <SampleBadge text="نمونه" />}
+                  <figcaption className="px-3 py-2 text-[10px] text-slate-500">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="line-clamp-1">{image.title}</span>
+                      {image.is_sample && <SampleBadge text="نمونه" />}
+                    </div>
+                    {stockPhotoFor(image.image_url) && (
+                      <p className="mt-0.5 text-[9px] text-slate-400">
+                        {STOCK_IMAGE_NOTE}
+                      </p>
+                    )}
                   </figcaption>
                 </figure>
               ))}

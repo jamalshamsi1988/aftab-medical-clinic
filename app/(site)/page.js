@@ -15,6 +15,7 @@ import {
   Users,
 } from "lucide-react";
 import ArchiveFigure from "@/components/site/ArchiveFigure";
+import ArchiveTag from "@/components/site/ArchiveTag";
 import SectionHeading from "@/components/site/SectionHeading";
 import DoctorCard from "@/components/site/DoctorCard";
 import FaqAccordion from "@/components/site/FaqAccordion";
@@ -35,7 +36,11 @@ import {
 } from "@/lib/data";
 import { formatJalaliDateTime } from "@/lib/jalali";
 import { toFaDigits } from "@/lib/digits";
-import { STOCK_IMAGES, stockPhotoFor } from "@/lib/stock-images";
+import {
+  STOCK_IMAGES,
+  STOCK_IMAGE_NOTE,
+  stockPhotoFor,
+} from "@/lib/stock-images";
 
 export const dynamic = "force-dynamic";
 
@@ -308,15 +313,17 @@ export default async function HomePage() {
                 className="card-hover group flex flex-col overflow-hidden"
               >
                 <div className="relative h-40 overflow-hidden">
+                  {" "}
                   <SmartImage
                     src={service.image_url}
-                    alt={`تصویرسازی خدمت ${service.title}`}
+                    alt={`تصویر خدمت ${service.title}`}
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                   <div
                     className="absolute inset-0 bg-gradient-to-t from-brand-950/50 to-transparent"
                     aria-hidden
                   />
+                  {stockPhotoFor(service.image_url) && <ArchiveTag />}
                   <span className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 text-brand-700 shadow-card">
                     <ServiceIcon name={service.icon} size={18} />
                   </span>
@@ -442,6 +449,11 @@ export default async function HomePage() {
                   />
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/70 to-transparent px-3 py-2 text-[10px] text-white/90">
                     {image.title}
+                    {stockPhotoFor(image.image_url) && (
+                      <span className="mt-0.5 block text-[9px] text-white/70">
+                        {STOCK_IMAGE_NOTE}
+                      </span>
+                    )}
                   </figcaption>
                 </figure>
               ))}
