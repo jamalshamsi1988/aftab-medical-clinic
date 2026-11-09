@@ -121,7 +121,13 @@ export default async function HomePage() {
 
   const imaging = equipment[0] || null;
   const phoneHref = `tel:${settings.phone?.replace(/[^\d۰-۹]/g, "") || ""}`;
-  const heroImageSrc = settings.hero_image || STOCK_IMAGES.hero.src;
+  // تصویر Hero از تنظیمات خوانده می‌شود؛ تا وقتی مدیر تصویر واقعی بارگذاری نکرده و
+  // مقدار قدیمی (تصویرسازی SVG) باقی مانده، تصویر آرشیوی MRI نمایش داده می‌شود.
+  const LEGACY_HERO_IMAGE = "/images/hero-imaging.svg";
+  const heroImageSrc =
+    !settings.hero_image || settings.hero_image === LEGACY_HERO_IMAGE
+      ? STOCK_IMAGES.hero.src
+      : settings.hero_image;
   // متن «تصویر آرشیوی» فقط زمانی نمایش داده می‌شود که تصویر Hero یکی از تصاویر
   // آرشیوی آماده باشد؛ اگر مدیر تصویر واقعی کلینیک را بارگذاری کند، این متن حذف می‌شود.
   const heroPhoto = stockPhotoFor(heroImageSrc);
