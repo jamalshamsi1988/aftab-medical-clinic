@@ -12,7 +12,7 @@ export default function AppointmentSuccessPage() {
 
   useEffect(() => {
     try {
-      const raw = sessionStorage.getItem('aftab:lastReceipt');
+      const raw = sessionStorage.getItem('hamvatan:lastReceipt');
       if (raw) setReceipt(JSON.parse(raw));
     } catch {
       setReceipt(null);
@@ -73,8 +73,8 @@ export default function AppointmentSuccessPage() {
             <div className="flex items-center gap-2">
               <img src="/images/logo.svg" alt="" width={36} height={36} className="h-9 w-9 rounded-xl" />
               <div>
-                <p className="text-xs font-extrabold text-brand-950">کلینیک آفتاب</p>
-                <p className="text-[9px] tracking-[0.2em] text-slate-400">AFTAB MEDICAL CLINIC</p>
+                <p className="text-xs font-extrabold text-brand-950">کلینیک هموطن</p>
+                <p className="text-[9px] tracking-[0.2em] text-slate-400">HAMVATAN MEDICAL CLINIC</p>
               </div>
             </div>
             <div className="text-end">

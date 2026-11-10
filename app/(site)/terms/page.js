@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'قوانین استفاده',
-  description: 'شرایط استفاده از وب‌سایت و سامانه نوبت‌دهی آنلاین کلینیک آفتاب بوکان.',
+  description: 'شرایط استفاده از وب‌سایت و سامانه نوبت‌دهی آنلاین کلینیک هموطن بوکان.',
   alternates: { canonical: '/terms' },
 };
 

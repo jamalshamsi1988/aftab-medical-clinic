@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'حریم خصوصی',
-  description: 'سیاست حریم خصوصی کلینیک آفتاب بوکان؛ نحوه نگهداری و استفاده از اطلاعات نوبت‌دهی و تماس.',
+  description: 'سیاست حریم خصوصی کلینیک هموطن بوکان؛ نحوه نگهداری و استفاده از اطلاعات نوبت‌دهی و تماس.',
   alternates: { canonical: '/privacy' },
 };
 

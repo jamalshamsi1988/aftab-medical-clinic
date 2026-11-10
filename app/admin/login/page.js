@@ -25,7 +25,7 @@ export default async function AdminLoginPage() {
           <h1 className="mt-12 text-2xl font-extrabold leading-relaxed">
             پنل مدیریت
             <br />
-            کلینیک آفتاب
+            کلینیک هموطن
           </h1>
           <p className="mt-4 max-w-sm text-sm leading-8 text-white/60">
             مدیریت نوبت‌ها، پزشکان، خدمات، برنامه کاری و محتوای سایت — بدون نیاز به دانش برنامه‌نویسی.

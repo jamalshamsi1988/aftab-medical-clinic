@@ -13,14 +13,14 @@ export default function Logo({ href = '/', variant = 'dark', compact = false, cl
       {!compact && (
         <span className="flex flex-col leading-tight">
           <span className={`text-base font-extrabold ${variant === 'light' ? 'text-white' : 'text-brand-950'}`}>
-            کلینیک آفتاب
+            کلینیک هموطن
           </span>
           <span
             className={`text-[9px] tracking-[0.22em] ${
               variant === 'light' ? 'text-white/55' : 'text-slate-400'
             }`}
           >
-            AFTAB MEDICAL CLINIC
+            HAMVATAN MEDICAL CLINIC
           </span>
         </span>
       )}
@@ -29,7 +29,7 @@ export default function Logo({ href = '/', variant = 'dark', compact = false, cl
 
   if (!href) return content;
   return (
-    <Link href={href} aria-label="کلینیک آفتاب — صفحه اصلی" className="inline-flex items-center">
+    <Link href={href} aria-label="کلینیک هموطن — صفحه اصلی" className="inline-flex items-center">
       {content}
     </Link>
   );

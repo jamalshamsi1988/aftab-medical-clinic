@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'پزشکان',
   description:
-    'فهرست پزشکان کلینیک آفتاب بوکان، تخصص، روزها و ساعات حضور و امکان دریافت نوبت آنلاین.',
+    'فهرست پزشکان کلینیک هموطن بوکان، تخصص، روزها و ساعات حضور و امکان دریافت نوبت آنلاین.',
   alternates: { canonical: '/doctors' },
 };
 

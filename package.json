@@ -1,8 +1,8 @@
 {
-  "name": "aftab-medical-clinic",
+  "name": "hamvatan-medical-clinic",
   "version": "1.0.0",
   "private": true,
-  "description": "وب‌سایت و سامانه نوبت‌دهی کلینیک آفتاب بوکان",
+  "description": "وب‌سایت و سامانه نوبت‌دهی کلینیک هموطن بوکان",
   "scripts": {
     "dev": "next dev -H 0.0.0.0 -p 3000",
     "build": "next build",

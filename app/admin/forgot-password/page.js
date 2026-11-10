@@ -4,7 +4,7 @@ import ForgotPasswordForm from '@/components/admin/ForgotPasswordForm';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'فراموشی گذرواژه | پنل مدیریت کلینیک آفتاب',
+  title: 'فراموشی گذرواژه | پنل مدیریت کلینیک هموطن',
   robots: { index: false, follow: false },
 };
 

@@ -5,7 +5,7 @@ import TrackForm from '@/components/booking/TrackForm';
 
 export const metadata = {
   title: 'پیگیری نوبت',
-  description: 'با کد پیگیری و شماره موبایل، وضعیت نوبت خود را در کلینیک آفتاب مشاهده کنید.',
+  description: 'با کد پیگیری و شماره موبایل، وضعیت نوبت خود را در کلینیک هموطن مشاهده کنید.',
   alternates: { canonical: '/appointment/track' },
 };
 

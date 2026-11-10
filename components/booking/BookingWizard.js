@@ -199,7 +199,7 @@ export default function BookingWizard({
         price: service?.price || 0,
       };
       try {
-        sessionStorage.setItem("aftab:lastReceipt", JSON.stringify(receipt));
+        sessionStorage.setItem("hamvatan:lastReceipt", JSON.stringify(receipt));
       } catch {
         // ذخیره‌سازی مرورگر در دسترس نیست؛ صفحه پیگیری همچنان کار می‌کند.
       }

@@ -18,7 +18,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "تماس با ما",
   description:
-    "راه‌های ارتباط با کلینیک آفتاب بوکان؛ شماره تماس، نشانی، ساعات کاری و فرم ارسال پیام.",
+    "راه‌های ارتباط با کلینیک هموطن بوکان؛ شماره تماس، نشانی، ساعات کاری و فرم ارسال پیام.",
   alternates: { canonical: "/contact" },
 };
 
@@ -40,7 +40,7 @@ export default async function ContactPage() {
     <>
       <PageHero
         eyebrow="تماس"
-        title="با کلینیک آفتاب در ارتباط باشید"
+        title="با کلینیک هموطن در ارتباط باشید"
         description="برای هماهنگی نوبت، سؤال درباره خدمات یا پیگیری، از راه‌های زیر با ما در تماس باشید."
         breadcrumb={[{ label: "تماس با ما" }]}
       />

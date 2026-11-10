@@ -39,7 +39,7 @@ export async function generateMetadata({ params }) {
       service.short_description || service.description?.slice(0, 150),
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
-      title: `${service.title} | کلینیک آفتاب`,
+      title: `${service.title} | کلینیک هموطن`,
       description: service.short_description,
       images: [service.image_url || "/images/hero-mri.jpg"],
     },

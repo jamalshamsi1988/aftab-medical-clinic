@@ -28,7 +28,7 @@ set role = 'super_admin', is_active = true;
 
 پس از این مرحله می‌توانید با همان ایمیل و گذرواژه در `/admin/login` وارد شوید.
 
-> **نکته:** در حالت پیش‌نمایش (بدون Supabase) از ایمیل `admin@aftab.local` و گذرواژه `Aftab@1404`
+> **نکته:** در حالت پیش‌نمایش (بدون Supabase) از ایمیل `admin@hamvatan.local` و گذرواژه `Hamvatan@1404`
 > استفاده کنید. این حساب پس از اتصال Supabase غیرفعال می‌شود.
 
 ## ۳. نقش‌ها و مجوزها

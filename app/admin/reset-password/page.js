@@ -9,7 +9,7 @@ import { createSessionClient } from '@/lib/supabase/server';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'تعیین گذرواژه جدید | پنل مدیریت کلینیک آفتاب',
+  title: 'تعیین گذرواژه جدید | پنل مدیریت کلینیک هموطن',
   robots: { index: false, follow: false },
 };
 

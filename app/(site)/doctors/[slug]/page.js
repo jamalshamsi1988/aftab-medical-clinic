@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
   if (!doctor) return { title: 'پزشک یافت نشد' };
   return {
     title: `${doctor.title_prefix || 'دکتر'} ${doctor.full_name} — ${doctor.specialty}`,
-    description: doctor.bio?.slice(0, 150) || `پروفایل ${doctor.full_name}، متخصص ${doctor.specialty} در کلینیک آفتاب بوکان.`,
+    description: doctor.bio?.slice(0, 150) || `پروفایل ${doctor.full_name}، متخصص ${doctor.specialty} در کلینیک هموطن بوکان.`,
     alternates: { canonical: `/doctors/${doctor.slug}` },
   };
 }

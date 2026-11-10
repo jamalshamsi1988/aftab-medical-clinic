@@ -50,7 +50,7 @@ export async function GET() {
   ]);
 
   const csv = `\uFEFF${toCsv([header, ...body])}`;
-  const filename = `aftab-appointments-${new Date().toISOString().slice(0, 10)}.csv`;
+  const filename = `hamvatan-appointments-${new Date().toISOString().slice(0, 10)}.csv`;
 
   return new Response(csv, {
     headers: {

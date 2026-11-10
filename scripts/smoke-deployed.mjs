@@ -1,5 +1,5 @@
 const ORIGIN = 'https://site-4abde06a80a1487d92ae6c8997283616.freebuff.page';
-const DEMO_COOKIE = 'aftab_demo_staff';
+const DEMO_COOKIE = 'hamvatan_demo_staff';
 function base64url(input){return Buffer.from(input).toString('base64url');}
 async function sig(payload){
   const data = base64url(JSON.stringify(payload));
@@ -21,7 +21,7 @@ async function main(){
   check('صفحه اصلی ۲۰۰ + خلاصه', async ()=>{
     const r = await fetch(ORIGIN+'/', {redirect:'follow'});
     const html = await r.text();
-    return r.status === 200 && (html.includes('کلینیک آفتاب') || html.includes('AFTAB'));
+    return r.status === 200 && (html.includes('کلینیک هموطن') || html.includes('HAMVATAN'));
   });
   check('صفحه خدمات ۲۰۰', async ()=>{
     const r = await fetch(ORIGIN+'/services'); return r.status === 200;
@@ -63,7 +63,7 @@ async function main(){
   });
 
   // ۳. با نشست دمو
-  const cookie = `${DEMO_COOKIE}=${await sig({userId:'demo-admin',email:'admin@aftab.local',role:'super_admin',permissions:['*'],name:'مدیر پیش‌نمایش',exp:Date.now()+8*3600*1000})}; Path=/; SameSite=Lax`;
+  const cookie = `${DEMO_COOKIE}=${await sig({userId:'demo-admin',email:'admin@hamvatan.local',role:'super_admin',permissions:['*'],name:'مدیر پیش‌نمایش',exp:Date.now()+8*3600*1000})}; Path=/; SameSite=Lax`;
   const h = { Cookie: cookie, Origin: ORIGIN };
   check('پنل مدیریت با نشست دمو → ۲۰۰', async ()=>{
     const r = await fetch(ORIGIN+'/admin', {headers:h}); return r.status === 200;

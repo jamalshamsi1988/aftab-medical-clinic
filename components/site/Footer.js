@@ -127,7 +127,7 @@ export default function Footer({ settings, services = [] }) {
         </div>
 
         <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-[11px] text-white/50 sm:flex-row">
-          <p>© {new Date().getFullYear()} کلینیک آفتاب — تمامی حقوق محفوظ است.</p>
+          <p>© {new Date().getFullYear()} کلینیک هموطن — تمامی حقوق محفوظ است.</p>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="transition hover:text-white">
               حریم خصوصی

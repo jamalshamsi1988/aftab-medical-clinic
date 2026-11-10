@@ -296,7 +296,7 @@ export default async function HomePage() {
         <div className="container-page">
           <SectionHeading
             eyebrow="خدمات پزشکی"
-            title="خدمات کلینیک آفتاب"
+            title="خدمات کلینیک هموطن"
             description="خدمات فعال کلینیک، مستقیماً از سامانه مدیریت خوانده می‌شوند. برای هر خدمت می‌توانید جزئیات را ببینید و نوبت ثبت کنید."
             action={
               <Link href="/services" className="btn-outline shrink-0">
